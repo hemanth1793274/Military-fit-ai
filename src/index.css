@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #121a15;
+    background-color: #edf0ea;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle tactical field map coordinate background */
+.tactical-grid-bg {
+  background-color: #edf0ea;
+  background-image:
+    linear-gradient(to right, rgba(31, 78, 61, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 78, 61, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Armored olive-obsidian surface for command headers and sidebar */
+.tactical-armor-surface {
+  background-color: #121915;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(46, 94, 70, 0.22), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Crisp interactive tactical card with smooth compositor hover elevation */
+.tactical-card {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 1px solid #d5ddd2;
+  background-color: #ffffff;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactical-card:hover {
+  border-color: #9ab0a1;
+  box-shadow: 0 10px 24px -14px rgba(18, 25, 21, 0.22);
+}
+
+/* Hairline tactical reticle corners (non-intrusive 8px bracket motifs) */
+.tactical-reticle::before,
+.tactical-reticle::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: rgba(46, 74, 54, 0.32);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactical-reticle::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.tactical-reticle::after {
+  right: 6px;
+  bottom: 6px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+}
+
+.tactical-reticle:hover::before,
+.tactical-reticle:hover::after {
+  border-color: #b47b2b;
+}
+
+@keyframes tactical-bar-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-tactical-shimmer {
+  animation: tactical-bar-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tactical-shimmer {
+    animation: none !important;
+  }
+  .tactical-card {
+    transition: none !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

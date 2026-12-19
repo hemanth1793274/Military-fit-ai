@@ -1,0 +1,6 @@
+{
+  "name": "MILITARY-FIT AI",
+  "description": "Military physical readiness, fitness assessment tracking, Random Forest prediction, K-Means trainee clustering, and MediaPipe exercise recognition platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
